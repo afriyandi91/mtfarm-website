@@ -90,8 +90,8 @@
                 <div class="flex justify-between items-center h-16 md:h-20">
                     <!-- Brand Logo -->
                     <a href="#beranda" class="flex items-center gap-3 group">
-                        <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-md group-hover:bg-brand-800 transition">
-                            <i data-lucide="sprout" class="w-6 h-6"></i>
+                        <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm p-1 overflow-hidden">
+                            <img src="logo-mtfarm.webp.webp" onerror="this.src='https://placehold.co/100x100/065f46/ffffff?text=MT'" alt="Logo MT Farm" class="w-full h-full object-contain">
                         </div>
                         <div>
                             <span class="block font-extrabold text-brand-900 text-lg leading-none tracking-tight">MT FARM</span>
@@ -187,7 +187,7 @@
                             <div>
                                 <div class="text-xs font-semibold text-earth-400 uppercase tracking-wider">Layanan Cepat Admin</div>
                                 <div class="text-lg font-bold text-white mt-0.5" id="hero-phone-display">0896-2834-5619</div>
-                                <div class="text-xs text-brand-100/80 mt-0.5">Tersedia untuk Kurban, Aqiqah, kambing guling & Kemitraan</div>
+                                <div class="text-xs text-brand-100/80 mt-0.5">Tersedia untuk Kurban, Aqiqah & Kemitraan</div>
                             </div>
                             <a id="hero-wa-btn" href="https://wa.me/6289628345619" target="_blank" class="shrink-0 w-12 h-12 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-lg transition">
                                 <i data-lucide="message-circle" class="w-6 h-6"></i>
@@ -234,7 +234,7 @@
                             </div>
                             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
                                 <div class="flex items-center gap-2.5 text-brand-700 font-bold text-sm mb-1.5">
-                                    <i data-lucide="https://maps.app.goo.gl/Sv3h7NhWYgn665ch7?g_st=iwb" class="w-4 h-4"></i> Lokasi Kami
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i> Lokasi Kami
                                 </div>
                                 <p id="profile-address-display" class="text-xs sm:text-sm text-slate-600">Jl. Baru Manunggal 51 No. 39 RT04/05, Tegal Waru, Kec. Ciampea, Kabupaten Bogor, Jawa Barat 16620</p>
                                 <a id="profile-maps-link" href="https://maps.app.goo.gl/Sv3h7NhWYgn665ch7?g_st=iwb" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline mt-1.5">
@@ -376,7 +376,7 @@
                                 </div>
                                 <div>
                                     <div class="text-xs text-slate-400">Email Resmi</div>
-                                    <div id="contact-email-display" class="font-semibold text-white">info@mtfarm.co.id</div>
+                                    <div id="contact-email-display" class="font-semibold text-white">info@mitratanifarm.co.id</div>
                                 </div>
                             </div>
                             <div class="flex items-start gap-3.5">
@@ -471,7 +471,8 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div>&copy; 2026 <strong class="text-white">CV. Mitra Tani Farm (MT Farm)</strong>. Hak Cipta Dilindungi.</div>
                 <div class="flex items-center gap-4">
-                    <a id="footer-ig" href="#" target="_blank" class="hover:text-white transition">Instagram</a>
+                    <a id="footer-ig" href="https://instagram.com/mitratanifarm" target="_blank" class="hover:text-white transition">Instagram (@mitratanifarm)</a>
+                    <a id="footer-tiktok" href="https://www.tiktok.com/@mitratanifarm" target="_blank" class="hover:text-white transition">TikTok (@mitratanifarm)</a>
                     <a id="footer-fb" href="#" target="_blank" class="hover:text-white transition">Facebook</a>
                     <button onclick="switchToAdmin()" class="text-brand-400 hover:text-brand-300 font-semibold transition">Login Admin</button>
                 </div>
@@ -488,8 +489,8 @@
         <aside id="admin-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-brand-900 text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-xl">
             <div class="h-16 md:h-20 flex items-center justify-between px-6 border-b border-brand-800">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-earth-500 text-slate-950 flex items-center justify-center">
-                        <i data-lucide="sprout" class="w-5 h-5"></i>
+                    <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center p-0.5 overflow-hidden">
+                        <img src="logo-mtfarm.webp.webp" onerror="this.src='https://placehold.co/64x64/065f46/ffffff?text=MT'" alt="Logo MT Farm" class="w-full h-full object-contain">
                     </div>
                     <span class="font-extrabold text-base tracking-tight">MT FARM <span class="text-earth-400">CMS</span></span>
                 </div>
@@ -582,24 +583,34 @@
         const state = {
             settings: {
                 companyName: "CV. Mitra Tani Farm (MT Farm)",
-                whatsapp: "6285773333210",
-                whatsappDisplay: "0857-7333-3210",
+                whatsapp: "6289628345619",
+                whatsappDisplay: "0896-2834-5619",
                 email: "info@mitratanifarm.co.id",
-                address: "Kawasan Lingkar Kampus IPB Dramaga, Bogor, Jawa Barat",
-                mapsUrl: "https://maps.google.com/?q=IPB+Dramaga+Bogor",
-                instagram: "https://instagram.com",
+                address: "Jl. Baru Manunggal 51 No. 39 RT04/05, Tegal Waru, Kec. Ciampea, Kabupaten Bogor, Jawa Barat 16620",
+                mapsUrl: "https://maps.app.goo.gl/Sv3h7NhWYgn665ch7?g_st=iwb",
+                instagram: "https://instagram.com/mitratanifarm",
+                tiktok: "https://www.tiktok.com/@mitratanifarm",
                 facebook: "https://facebook.com",
                 description: "CV. Mitra Tani Farm (MT Farm) adalah perusahaan agribisnis terpadu yang berfokus pada pengembangan peternakan ruminansia, pengolahan pangan bernilai tambah, serta pemberdayaan peternak lokal. Dengan kapasitas kandang mencapai 1.000 ekor kambing/domba dan 250 ekor sapi, kami menerapkan standar manajemen kandang berbasis riset IPB University untuk menjamin kesehatan hewan dan kualitas daging terbaik."
             },
             products: [
                 {
                     id: "PRD-01",
-                    name: "Rendang Kaleng MT Farm",
+                    name: "Rendang Domba Kaleng MT Farm",
                     category: "Makanan Kemasan",
                     price: 85000,
                     stock: "Tersedia",
-                    image: "https://placehold.co/400x300/065f46/ffffff?text=Rendang+Kaleng",
-                    desc: "Rendang daging sapi premium siap saji tanpa bahan pengawet, tahan hingga 12 bulan."
+                    image: "kZzu9amUM7HXtloUkrQ0rriPkhPU667NGjnqMjRD.webp",
+                    desc: "Rendang domba siap konsumsi (berat bersih 185g) bersertifikat halal, praktis tanpa bahan pengawet."
+                },
+                {
+                    id: "PRD-08",
+                    name: "Rendang Domba & Sapi (Kemasan Retort)",
+                    category: "Makanan Kemasan",
+                    price: 95000,
+                    stock: "Tersedia",
+                    image: "nrxnAEp0HHrs6hyGKTSFUrDLRPK1WAf1dwf93WPc.webp",
+                    desc: "Rendang domba dan sapi siap konsumsi kemasan pouch retort (berat bersih 250g), bersertifikat Halal MUI, praktis dan tahan lama."
                 },
                 {
                     id: "PRD-02",
@@ -648,12 +659,12 @@
                 },
                 {
                     id: "PRD-07",
-                    name: "Pupuk Organik Kompos Fermentasi",
+                    name: "Pupuk Organik Premium MT Farm (25kg / Sachet)",
                     category: "Pertanian",
                     price: 30000,
                     stock: "Tersedia",
-                    image: "https://placehold.co/400x300/3f6212/ffffff?text=Pupuk+Organik",
-                    desc: "Pupuk organik padat hasil fermentasi kotoran ternak berkualitas tinggi (kemasan 10 Kg)."
+                    image: "sUme0RBlaWP6GNWSoBsmHLOLC48rt3c29PPVYlH4.webp",
+                    desc: "Pupuk kandang organik kompos fermentasi premium untuk menyuburkan tanaman (tersedia kemasan sachet praktis untuk hobi & karung 25kg untuk lahan luas)."
                 }
             ],
             articles: [
@@ -833,6 +844,7 @@
             document.getElementById('contact-email-display').textContent = state.settings.email;
             document.getElementById('contact-address-display').textContent = state.settings.address;
             document.getElementById('footer-ig').href = state.settings.instagram;
+            document.getElementById('footer-tiktok').href = state.settings.tiktok;
             document.getElementById('footer-fb').href = state.settings.facebook;
 
             renderCategoryFilters();
@@ -1621,6 +1633,16 @@
                         <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Perusahaan & Kandang</label>
                         <input name="address" value="${s.address}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Link Instagram</label>
+                            <input name="instagram" value="${s.instagram}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Link TikTok</label>
+                            <input name="tiktok" value="${s.tiktok}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Profil Perusahaan</label>
                         <textarea name="description" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">${s.description}</textarea>
@@ -1637,6 +1659,8 @@
             state.settings.whatsappDisplay = fd.get('whatsappDisplay');
             state.settings.email = fd.get('email');
             state.settings.address = fd.get('address');
+            state.settings.instagram = fd.get('instagram');
+            state.settings.tiktok = fd.get('tiktok');
             state.settings.description = fd.get('description');
             showToast('Pengaturan profil perusahaan berhasil diperbarui & tersinkronisasi!');
         }
