@@ -1,143 +1,1650 @@
-
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MT Farm - Peternakan dan pengolahan produk pangan berkualitas.">
-  <title>MT Farm | Peternakan Berkualitas</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: #24352b;
-      background: #f7f9f5;
-    }
-    header {
-      background: #173d2b;
-      color: white;
-      padding: 20px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 15px;
-    }
-    .hero {
-      padding: 85px 8%;
-      background: linear-gradient(120deg, #173d2b, #638b58);
-      color: white;
-    }
-    .hero h1 { font-size: 42px; max-width: 650px; }
-    .hero p { font-size: 18px; max-width: 600px; line-height: 1.7; }
-    .btn {
-      display: inline-block;
-      padding: 13px 22px;
-      background: #e9c66d;
-      color: #173d2b;
-      border-radius: 7px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 12px;
-    }
-    section { padding: 55px 8%; }
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 3px 15px #00000010;
-    }
-    footer {
-      background: #173d2b;
-      color: white;
-      text-align: center;
-      padding: 25px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV. Mitra Tani Farm (MT Farm) - Sistem Informasi & Katalog Digital</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        earth: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-200 selection:text-brand-900">
 
-<header>
-  <a href="#beranda">
-  <img src="assets/logo-mtfarm.webp"
-       alt="Logo MT Farm"
-       style="width:100px; height:85px; object-fit:contain; background:white; border-radius:6px;">
-</a> 
-<nav>
-    <a href="#beranda">Beranda</a>
-    <a href="#tentang">Tentang</a>
-    <a href="#produk">Produk</a>
-    <a href="#kontak">Kontak</a>
-  </nav>
-</header>
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-<div class="hero" id="beranda">
-  <h1>Peternakan Berkualitas untuk Masa Depan</h1>
-  <p>
-    MT Farm menghadirkan peternakan domba,
-    kambing dan sapi serta solusi pengolahan
-    pangan berkualitas untuk masyarakat.
-  </p>
-  <a class="btn"
-     href="https://wa.me/6281234567890">
-     Hubungi Kami
-  </a>
-</div>
-
-<section id="tentang">
-  <h2>Tentang MT Farm</h2>
-  <p>
-    MT Farm merupakan usaha peternakan dan
-    pengolahan hasil ternak yang berkomitmen
-    menghadirkan produk berkualitas.
-  </p>
-</section>
-
-<section id="produk">
-  <h2>Produk dan Layanan Kami</h2>
-  <div class="products">
-    <div class="card">
-      <h3>🐑 Domba</h3>
-      <p>Penyediaan domba berkualitas untuk kebutuhan ternak dan kurban.</p>
+    <!-- Custom Modal Backdrop (For Checkout, Article Reader, Login, Admin Forms) -->
+    <div id="modal-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div id="modal-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto transform transition-all">
+            <!-- Dynamic Content Injected Here -->
+        </div>
     </div>
-    <div class="card">
-      <h3>🐐 Kambing</h3>
-      <p>Produk peternakan kambing berkualitas.</p>
-    </div>
-    <div class="card">
-      <h3>🥫 Rendang Kaleng</h3>
-      <p>Produk makanan siap saji dengan teknologi pengolahan retort.</p>
-    </div>
-    <div class="card">
-      <h3>🏭 Jasa Maklon</h3>
-      <p>Layanan pengolahan dan pengemasan produk makanan kaleng.</p>
-    </div>
-  </div>
-</section>
 
-<section id="kontak">
-  <h2>Hubungi MT Farm</h2>
-  <p>Ingin mengetahui produk dan layanan kami?</p>
-  <a class="btn"
-     href="https://wa.me/6289628345619">
-     Chat WhatsApp
-  </a>
-</section>
+    <!-- =================================================================== -->
+    <!-- FRONTEND VIEW (CUSTOMER / PENGUNJUNG)                               -->
+    <!-- =================================================================== -->
+    <div id="frontend-view" class="min-h-screen flex flex-col">
+        
+        <!-- Navigation Bar -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16 md:h-20">
+                    <!-- Brand Logo -->
+                    <a href="#beranda" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-md group-hover:bg-brand-800 transition">
+                            <i data-lucide="sprout" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block font-extrabold text-brand-900 text-lg leading-none tracking-tight">MT FARM</span>
+                            <span class="block text-[10px] md:text-xs font-medium text-slate-500 uppercase tracking-wider mt-0.5">CV. Mitra Tani Farm</span>
+                        </div>
+                    </a>
 
-<footer>
-  <p>© 2026 MT Farm. All Rights Reserved.</p>
-</footer>
+                    <!-- Desktop Menu -->
+                    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+                        <a href="#beranda" class="hover:text-brand-700 transition">Beranda</a>
+                        <a href="#profil" class="hover:text-brand-700 transition">Profil</a>
+                        <a href="#katalog" class="hover:text-brand-700 transition">Katalog</a>
+                        <a href="#kurban" class="hover:text-brand-700 transition">Kurban & Kemitraan</a>
+                        <a href="#artikel" class="hover:text-brand-700 transition">Edukasi</a>
+                        <a href="#kontak" class="hover:text-brand-700 transition">Kontak</a>
+                    </nav>
 
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <button onclick="openCartModal()" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 transition" title="Keranjang Pesanan">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            <span id="cart-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-earth-600 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+                        </button>
+                        <button onclick="switchToAdmin()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline">Admin CMS</span>
+                        </button>
+                        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+                            <i data-lucide="menu" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+                <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Beranda</a>
+                <a href="#profil" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Profil Perusahaan</a>
+                <a href="#katalog" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Katalog Produk & Jasa</a>
+                <a href="#kurban" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Kurban & Kemitraan</a>
+                <a href="#artikel" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Artikel & Edukasi</a>
+                <a href="#kontak" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Kontak & Kemitraan</a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="beranda" class="relative bg-gradient-to-br from-brand-900 via-brand-800 to-emerald-950 text-white overflow-hidden">
+            <!-- Decorative subtle pattern -->
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#a7f3d0 1px, transparent 1px); background-size: 28px 28px;"></div>
+            
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-700/60 border border-brand-500/40 text-brand-100 text-xs font-semibold backdrop-blur-sm">
+                            <span class="w-2 h-2 rounded-full bg-earth-500 animate-pulse"></span>
+                            Standar Manajemen Kandang IPB University
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                            Agribisnis & Peternakan Terpadu <span class="text-earth-400">CV. Mitra Tani Farm</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-brand-100/90 max-w-2xl leading-relaxed">
+                            Solusi lengkap produk olahan daging halal, layanan Aqiqah & Catering profesional, penyediaan hewan kurban berkualitas, serta program kemitraan peternak lokal berbasis teknologi.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="#katalog" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-earth-500 hover:bg-earth-600 text-slate-950 font-bold text-sm shadow-lg shadow-earth-600/20 transition">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                Jelajahi Katalog
+                            </a>
+                            <a href="#kontak" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm backdrop-blur-sm transition">
+                                <i data-lucide="handshake" class="w-4 h-4"></i>
+                                Ajukan Kemitraan
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition">
+                            <div class="w-10 h-10 rounded-xl bg-earth-500/20 text-earth-400 flex items-center justify-center mb-3">
+                                <i data-lucide="home" class="w-5 h-5"></i>
+                            </div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">1.000+</div>
+                            <div class="text-xs sm:text-sm text-brand-100/80 mt-1">Kapasitas Kambing / Domba</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition">
+                            <div class="w-10 h-10 rounded-xl bg-brand-400/20 text-brand-200 flex items-center justify-center mb-3">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">250+</div>
+                            <div class="text-xs sm:text-sm text-brand-100/80 mt-1">Kapasitas Sapi Potong</div>
+                        </div>
+                        <div class="col-span-2 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs font-semibold text-earth-400 uppercase tracking-wider">Layanan Cepat Admin</div>
+                                <div class="text-lg font-bold text-white mt-0.5" id="hero-phone-display">0857-7333-3210</div>
+                                <div class="text-xs text-brand-100/80 mt-0.5">Tersedia untuk Kurban, Aqiqah & Kemitraan</div>
+                            </div>
+                            <a id="hero-wa-btn" href="https://wa.me/6285773333210" target="_blank" class="shrink-0 w-12 h-12 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-lg transition">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profil & Sejarah Perusahaan -->
+        <section id="profil" class="py-16 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+                            <img src="https://placehold.co/600x480/065f46/ffffff?text=CV.+Mitra+Tani+Farm" onerror="this.src='https://placehold.co/600x480/065f46/ffffff?text=MT+Farm'" alt="Kandang MT Farm" class="w-full h-80 lg:h-[420px] object-cover">
+                            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur rounded-2xl p-4 shadow-lg border border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="award" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-900">Didirikan Alumni IPB</div>
+                                        <div class="text-xs text-slate-500">Manajemen Kandang Modern & Higienis</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider">Profil Perusahaan</div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Membangun Ekosistem Peternakan Mandiri & Berdaya Saing</h2>
+                        <p id="profile-desc-display" class="text-slate-600 leading-relaxed">
+                            CV. Mitra Tani Farm (MT Farm) adalah perusahaan agribisnis terpadu yang berfokus pada pengembangan peternakan ruminansia, pengolahan pangan bernilai tambah, serta pemberdayaan peternak lokal. Dengan kapasitas kandang mencapai 1.000 ekor kambing/domba dan 250 ekor sapi, kami menerapkan standar manajemen kandang berbasis riset IPB University untuk menjamin kesehatan hewan dan kualitas daging terbaik.
+                        </p>
+                        
+                        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <div class="flex items-center gap-2.5 text-brand-700 font-bold text-sm mb-1.5">
+                                    <i data-lucide="target" class="w-4 h-4"></i> Visi Perusahaan
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600">Menjadi pelopor industri peternakan terpadu yang amanah, modern, dan menyejahterakan peternak lokal di Indonesia.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <div class="flex items-center gap-2.5 text-brand-700 font-bold text-sm mb-1.5">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i> Lokasi Kami
+                                </div>
+                                <p id="profile-address-display" class="text-xs sm:text-sm text-slate-600">Kawasan Lingkar Kampus IPB Dramaga, Bogor, Jawa Barat</p>
+                                <a id="profile-maps-link" href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline mt-1.5">
+                                    Buka Google Maps <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog Produk & Jasa Dinamis -->
+        <section id="katalog" class="py-16 md:py-20 bg-slate-50 border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase tracking-wider mb-2">Katalog Dinamis</div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Produk & Jasa MT Farm</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1">Pesan langsung ke WhatsApp atau masukkan ke keranjang belanja.</p>
+                    </div>
+                    <!-- Search Box -->
+                    <div class="relative w-full md:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="catalog-search" oninput="renderCatalog()" placeholder="Cari rendang, aqiqah, daging..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm">
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div id="category-filters" class="flex gap-2 overflow-x-auto pb-3 mb-8 scrollbar-none">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Product Grid -->
+                <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Layanan Hewan Kurban & Program Kemitraan -->
+        <section id="kurban" class="py-16 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <div class="inline-block px-3 py-1 rounded-full bg-earth-100 text-earth-700 text-xs font-bold uppercase tracking-wider mb-2">Program Unggulan</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Layanan Kurban & Kemitraan Peternak</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">Sinergi peternakan modern dengan jaminan kualitas syar'i dan kesejahteraan mitra.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/80 hover:border-brand-300 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-brand-700 text-white flex items-center justify-center mb-4">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Penyediaan Hewan Kurban</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">Pilihan sapi, kambing, dan domba sehat bersertifikat SKKH, bebas penyakit, gratis perawatan hingga hari H, serta layanan antar Jabodetabek.</p>
+                        <a href="#katalog" onclick="setCategory('Daging Segar')" class="text-sm font-semibold text-brand-700 hover:underline inline-flex items-center gap-1">
+                            Lihat Katalog <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/80 hover:border-brand-300 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-earth-600 text-white flex items-center justify-center mb-4">
+                            <i data-lucide="microscope" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Manajemen Kandang Standar IPB</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">Pakan terformulasi nutrisi tinggi, pengawasan dokter hewan berkala, pencatatan bobot digital, serta sanitasi kandang ramah lingkungan.</p>
+                        <a href="#artikel" class="text-sm font-semibold text-earth-700 hover:underline inline-flex items-center gap-1">
+                            Baca Edukasi <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/80 hover:border-brand-300 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-700 text-white flex items-center justify-center mb-4">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Kemitraan Peternak Lokal</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">Program penitipan dan pemasaran hasil ternak bagi peternak lokal maupun alumni IPB dengan sistem bagi hasil yang transparan.</p>
+                        <a href="#kontak" onclick="switchContactTab('partnership')" class="text-sm font-semibold text-emerald-700 hover:underline inline-flex items-center gap-1">
+                            Daftar Mitra <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portal Artikel & Edukasi -->
+        <section id="artikel" class="py-16 md:py-20 bg-slate-50 border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase tracking-wider mb-2">Portal Edukasi</div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Artikel & Wawasan Peternakan</h2>
+                    </div>
+                </div>
+                <div id="articles-grid" class="grid md:grid-cols-3 gap-6">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimoni Pelanggan & Mitra -->
+        <section class="py-16 md:py-20 bg-white border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <div class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider mb-2">Testimoni Terverifikasi</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kepercayaan Pelanggan & Mitra</h2>
+                </div>
+                <div id="testimonials-grid" class="grid md:grid-cols-3 gap-6">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulir Kontak & Pengajuan Kemitraan -->
+        <section id="kontak" class="py-16 md:py-20 bg-slate-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-start">
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="inline-block px-3 py-1 rounded-full bg-brand-800 text-brand-200 text-xs font-bold uppercase tracking-wider">Hubungi Kami</div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">Kirim Pesan atau Ajukan Kemitraan Peternak</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Setiap pesan dan formulir kemitraan yang masuk akan langsung tersimpan di sistem Admin MT Farm untuk segera ditindaklanjuti oleh tim kami.
+                        </p>
+                        
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-slate-800 text-brand-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">WhatsApp Admin</div>
+                                    <div id="contact-phone-display" class="font-semibold text-white">0857-7333-3210</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-slate-800 text-brand-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Email Resmi</div>
+                                    <div id="contact-email-display" class="font-semibold text-white">info@mitratanifarm.co.id</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-slate-800 text-brand-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Alamat Kandang & Kantor</div>
+                                    <div id="contact-address-display" class="font-semibold text-white text-sm">Kawasan Lingkar Kampus IPB Dramaga, Bogor, Jawa Barat</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <!-- Form Switch Tabs -->
+                        <div class="flex gap-2 p-1 bg-slate-100 rounded-xl mb-6">
+                            <button id="tab-btn-contact" onclick="switchContactTab('contact')" class="flex-1 py-2.5 px-4 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-sm transition">
+                                Pesan Kontak
+                            </button>
+                            <button id="tab-btn-partnership" onclick="switchContactTab('partnership')" class="flex-1 py-2.5 px-4 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-700 transition">
+                                Pengajuan Kemitraan
+                            </button>
+                        </div>
+
+                        <!-- Contact Form -->
+                        <form id="form-contact" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap *</label>
+                                    <input type="text" name="name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none" placeholder="Cth: Budi Santoso">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">No. WhatsApp / Telepon *</label>
+                                    <input type="tel" name="phone" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none" placeholder="0812xxxxxxxx">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+                                <input type="email" name="email" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none" placeholder="email@anda.com">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Pesan / Pertanyaan *</label>
+                                <textarea name="message" required rows="4" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none" placeholder="Tulis kebutuhan produk, aqiqah, atau pertanyaan Anda..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i> Kirim Pesan
+                            </button>
+                        </form>
+
+                        <!-- Partnership Form -->
+                        <form id="form-partnership" onsubmit="handlePartnershipSubmit(event)" class="space-y-4 hidden">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Peternak / Instansi *</label>
+                                    <input type="text" name="name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none" placeholder="Cth: Kelompok Tani Maju">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">No. WhatsApp *</label>
+                                    <input type="tel" name="phone" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none" placeholder="0812xxxxxxxx">
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi Kandang *</label>
+                                    <input type="text" name="location" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none" placeholder="Kota / Kabupaten">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Ternak *</label>
+                                    <select name="livestock" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none bg-white">
+                                        <option value="Kambing / Domba">Kambing / Domba</option>
+                                        <option value="Sapi Potong">Sapi Potong</option>
+                                        <option value="Kombinasi">Kombinasi</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Kapasitas Populasi & Keterangan *</label>
+                                <textarea name="notes" required rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none" placeholder="Cth: Saat ini mengelola 50 ekor domba Garut, berminat penitipan & pemasaran..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-earth-600 hover:bg-earth-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <i data-lucide="handshake" class="w-4 h-4"></i> Ajukan Kemitraan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800 text-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div>&copy; 2026 <strong class="text-white">CV. Mitra Tani Farm (MT Farm)</strong>. Hak Cipta Dilindungi.</div>
+                <div class="flex items-center gap-4">
+                    <a id="footer-ig" href="#" target="_blank" class="hover:text-white transition">Instagram</a>
+                    <a id="footer-fb" href="#" target="_blank" class="hover:text-white transition">Facebook</a>
+                    <button onclick="switchToAdmin()" class="text-brand-400 hover:text-brand-300 font-semibold transition">Login Admin</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BACKOFFICE VIEW (ADMIN PANEL / CMS)                                 -->
+    <!-- =================================================================== -->
+    <div id="admin-view" class="hidden min-h-screen bg-slate-100 flex">
+        
+        <!-- Sidebar Navigation -->
+        <aside id="admin-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-brand-900 text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-xl">
+            <div class="h-16 md:h-20 flex items-center justify-between px-6 border-b border-brand-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-earth-500 text-slate-950 flex items-center justify-center">
+                        <i data-lucide="sprout" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-extrabold text-base tracking-tight">MT FARM <span class="text-earth-400">CMS</span></span>
+                </div>
+                <button onclick="toggleAdminSidebar()" class="lg:hidden text-brand-200 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto text-sm">
+                <button onclick="setAdminTab('dashboard')" data-tab="dashboard" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+                </button>
+                <button onclick="setAdminTab('products')" data-tab="products" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition">
+                    <i data-lucide="package" class="w-4 h-4"></i> Produk & Kategori
+                </button>
+                <button onclick="setAdminTab('orders')" data-tab="orders" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pesanan
+                    <span id="nav-badge-orders" class="ml-auto px-2 py-0.5 text-[10px] font-bold rounded-full bg-earth-500 text-slate-950 hidden">0</span>
+                </button>
+                <button onclick="setAdminTab('partnerships')" data-tab="partnerships" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition">
+                    <i data-lucide="handshake" class="w-4 h-4"></i> Kemitraan
+                    <span id="nav-badge-partners" class="ml-auto px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500 text-white hidden">0</span>
+                </button>
+                <button onclick="setAdminTab('articles')" data-tab="articles" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> Artikel Edukasi
+                </button>
+                <button onclick="setAdminTab('testimonials')" data-tab="testimonials" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition">
+                    <i data-lucide="message-square-quote" class="w-4 h-4"></i> Testimoni
+                </button>
+                <button onclick="setAdminTab('inbox')" data-tab="inbox" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition">
+                    <i data-lucide="inbox" class="w-4 h-4"></i> Kotak Masuk
+                    <span id="nav-badge-inbox" class="ml-auto px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-500 text-white hidden">0</span>
+                </button>
+                <button onclick="setAdminTab('settings')" data-tab="settings" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition">
+                    <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan Profil
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-brand-800 space-y-2">
+                <button onclick="switchToFrontend()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                    <i data-lucide="globe" class="w-4 h-4"></i> Lihat Website
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Admin Content Area -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Admin Top Bar -->
+            <header class="h-16 md:h-20 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleAdminSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <h1 id="admin-page-title" class="text-lg sm:text-xl font-extrabold text-slate-900">Dashboard Ringkasan</h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden sm:block">
+                        <div class="text-xs font-bold text-slate-900">Administrator</div>
+                        <div class="text-[11px] text-emerald-600 font-medium">● Online • Sinkron Real-time</div>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-800 font-bold flex items-center justify-center text-sm">AD</div>
+                </div>
+            </header>
+
+            <!-- Dynamic Admin Body -->
+            <main id="admin-main-content" class="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto fade-in">
+                <!-- Rendered via JS -->
+            </main>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- APPLICATION LOGIC & STATE (IN-MEMORY REAL-TIME STORE)               -->
+    <!-- =================================================================== -->
+    <script>
+        // -------------------------------------------------------------------
+        // 1. INITIAL DATA STORE
+        // -------------------------------------------------------------------
+        const CATEGORIES = [
+            "Semua",
+            "Makanan Kemasan",
+            "Produk Segar",
+            "Pertanian",
+            "Daging Segar",
+            "Layanan Aqiqah",
+            "Kuliner Spesial",
+            "Catering"
+        ];
+
+        const state = {
+            settings: {
+                companyName: "CV. Mitra Tani Farm (MT Farm)",
+                whatsapp: "6285773333210",
+                whatsappDisplay: "0857-7333-3210",
+                email: "info@mitratanifarm.co.id",
+                address: "Kawasan Lingkar Kampus IPB Dramaga, Bogor, Jawa Barat",
+                mapsUrl: "https://maps.google.com/?q=IPB+Dramaga+Bogor",
+                instagram: "https://instagram.com",
+                facebook: "https://facebook.com",
+                description: "CV. Mitra Tani Farm (MT Farm) adalah perusahaan agribisnis terpadu yang berfokus pada pengembangan peternakan ruminansia, pengolahan pangan bernilai tambah, serta pemberdayaan peternak lokal. Dengan kapasitas kandang mencapai 1.000 ekor kambing/domba dan 250 ekor sapi, kami menerapkan standar manajemen kandang berbasis riset IPB University untuk menjamin kesehatan hewan dan kualitas daging terbaik."
+            },
+            products: [
+                {
+                    id: "PRD-01",
+                    name: "Rendang Kaleng MT Farm",
+                    category: "Makanan Kemasan",
+                    price: 85000,
+                    stock: "Tersedia",
+                    image: "https://placehold.co/400x300/065f46/ffffff?text=Rendang+Kaleng",
+                    desc: "Rendang daging sapi premium siap saji tanpa bahan pengawet, tahan hingga 12 bulan."
+                },
+                {
+                    id: "PRD-02",
+                    name: "Salamah Aqiqah (Paket Lengkap)",
+                    category: "Layanan Aqiqah",
+                    price: 1850000,
+                    stock: "Tersedia",
+                    image: "https://placehold.co/400x300/b45309/ffffff?text=Salamah+Aqiqah",
+                    desc: "Paket aqiqah praktis termasuk pemotongan syar'i, olahan sate & gulai, sertifikat, dan pengantaran."
+                },
+                {
+                    id: "PRD-03",
+                    name: "MT Catering Prasmanan",
+                    category: "Catering",
+                    price: 45000,
+                    stock: "Tersedia",
+                    image: "https://placehold.co/400x300/047857/ffffff?text=MT+Catering",
+                    desc: "Layanan catering higienis untuk acara instansi, pernikahan, dan syukuran (harga per porsi)."
+                },
+                {
+                    id: "PRD-04",
+                    name: "Daging Sapi Segar (Has Dalam)",
+                    category: "Daging Segar",
+                    price: 145000,
+                    stock: "Tersedia",
+                    image: "https://placehold.co/400x300/991b1b/ffffff?text=Daging+Segar",
+                    desc: "Daging sapi segar hasil pemotongan RPH bersertifikat halal per 1 Kg."
+                },
+                {
+                    id: "PRD-05",
+                    name: "Susu Kambing Etawa Segar",
+                    category: "Produk Segar",
+                    price: 25000,
+                    stock: "Tersedia",
+                    image: "https://placehold.co/400x300/0f766e/ffffff?text=Susu+Kambing",
+                    desc: "Susu kambing Etawa murni pasteurisasi ukuran 250ml, kaya nutrisi dan tidak prengus."
+                },
+                {
+                    id: "PRD-06",
+                    name: "Sate Kambing Bumbu Kacang",
+                    category: "Kuliner Spesial",
+                    price: 55000,
+                    stock: "Tersedia",
+                    image: "https://placehold.co/400x300/78350f/ffffff?text=Sate+Kambing",
+                    desc: "Olahan sate kambing muda empuk siap bakar lengkap dengan bumbu kacang dan kecap rempah."
+                },
+                {
+                    id: "PRD-07",
+                    name: "Pupuk Organik Kompos Fermentasi",
+                    category: "Pertanian",
+                    price: 30000,
+                    stock: "Tersedia",
+                    image: "https://placehold.co/400x300/3f6212/ffffff?text=Pupuk+Organik",
+                    desc: "Pupuk organik padat hasil fermentasi kotoran ternak berkualitas tinggi (kemasan 10 Kg)."
+                }
+            ],
+            articles: [
+                {
+                    id: "ART-01",
+                    title: "Standar Manajemen Kandang Ruminansia Berbasis Riset IPB",
+                    category: "Manajemen Kandang",
+                    date: "2026-12-20",
+                    image: "https://placehold.co/600x360/064e3b/ffffff?text=Manajemen+Kandang",
+                    content: "Penerapan sistem perkandangan modern merupakan kunci utama produktivitas ternak. Di MT Farm, sirkulasi udara, pencahayaan, kepadatan kandang, serta pengelolaan limbah terpadu menjadi standar wajib untuk meminimalisir stres pada ternak dan meningkatkan pertambahan bobot badan harian secara optimal.\n\nSelain itu, pencatatan riwayat kesehatan dan bobot dilakukan secara rutin sehingga kualitas sapi maupun domba yang siap dipasarkan selalu terpantau."
+                },
+                {
+                    id: "ART-02",
+                    title: "Tips Memilih Hewan Kurban Sehat & Sesuai Syariat",
+                    category: "Edukasi Kurban",
+                    date: "2026-12-12",
+                    image: "https://placehold.co/600x360/b45309/ffffff?text=Edukasi+Kurban",
+                    content: "Memilih hewan kurban memerlukan ketelitian agar ibadah sah dan daging yang dibagikan sehat bagi masyarakat. Pastikan hewan cukup umur (poel untuk kambing/domba atau minimal 2 tahun untuk sapi), tidak cacat fisik, mata jernih, nafsu makan baik, serta dilengkapi Surat Keterangan Kesehatan Hewan (SKKH)."
+                },
+                {
+                    id: "ART-03",
+                    title: "Peluang Kemitraan Peternak Lokal di Era Agribisnis Digital",
+                    category: "Kemitraan",
+                    date: "2026-12-05",
+                    image: "https://placehold.co/600x360/047857/ffffff?text=Kemitraan+Peternak",
+                    content: "Tantangan terbesar peternak lokal seringkali berada pada akses pasar dan fluktuasi harga pakan. Melalui ekosistem kemitraan MT Farm, peternak lokal mendapatkan pendampingan teknis, jaminan serapan pasar, serta keterbukaan informasi harga melalui sistem digital yang terintegrasi."
+                }
+            ],
+            testimonials: [
+                {
+                    id: "TST-01",
+                    name: "H. Ahmad Fauzi",
+                    role: "Panitia Kurban Masjid Al-Ikhlas",
+                    quote: "Sudah 3 tahun berturut-turut memesan sapi dan kambing kurban di MT Farm. Hewan sehat, bobot sesuai, dan pengiriman selalu tepat waktu.",
+                    approved: true
+                },
+                {
+                    id: "TST-02",
+                    name: "Ibu Ratna Dewi",
+                    role: "Pelanggan Salamah Aqiqah",
+                    quote: "Masakan aqiqahnya enak, tidak bau prengus sama sekali, kemasannya rapi dan sangat membantu acara syukuran keluarga kami.",
+                    approved: true
+                },
+                {
+                    id: "TST-03",
+                    name: "Kang Deden Suryana",
+                    role: "Mitra Peternak Lokal Bogor",
+                    quote: "Sejak bermitra dengan MT Farm, pemasaran domba kami jauh lebih terjamin dan kami mendapat banyak ilmu manajemen pakan.",
+                    approved: true
+                }
+            ],
+            orders: [
+                {
+                    id: "ORD-202612-001",
+                    customer: "Rina Wulandari",
+                    phone: "081298765432",
+                    items: "Rendang Kaleng MT Farm (2x)",
+                    total: 170000,
+                    status: "Diproses",
+                    date: "2026-12-25"
+                },
+                {
+                    id: "ORD-202612-002",
+                    customer: "Drs. Hendra Gunawan",
+                    phone: "081345678910",
+                    items: "Salamah Aqiqah (Paket Lengkap) (1x)",
+                    total: 1850000,
+                    status: "Pending",
+                    date: "2026-12-25"
+                }
+            ],
+            partnerships: [
+                {
+                    id: "PTR-001",
+                    name: "Kelompok Ternak Berkah Jaya",
+                    phone: "085611223344",
+                    location: "Cianjur, Jawa Barat",
+                    livestock: "Kambing / Domba",
+                    notes: "Populasi 75 ekor domba siap penggemukan dan pemasaran.",
+                    status: "Menunggu Verifikasi",
+                    date: "2026-12-24"
+                }
+            ],
+            inbox: [
+                {
+                    id: "MSG-001",
+                    name: "Siti Rahma",
+                    phone: "087812345678",
+                    email: "siti.rahma@example.com",
+                    message: "Apakah MT Catering bisa melayani pesanan 150 porsi untuk acara kantor minggu depan?",
+                    read: false,
+                    date: "2026-12-25"
+                }
+            ],
+            cart: [],
+            activeCategory: "Semua",
+            adminTab: "dashboard"
+        };
+
+        // -------------------------------------------------------------------
+        // 2. UTILITY FUNCTIONS
+        // -------------------------------------------------------------------
+        const formatRp = (num) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
+        };
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = type === 'success' 
+                ? 'bg-emerald-800 text-white border-emerald-600' 
+                : 'bg-rose-700 text-white border-rose-500';
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium fade-in ${colors}`;
+            toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle' : 'alert-circle'}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function openModal(html, maxWidth = 'max-w-lg') {
+            const overlay = document.getElementById('modal-overlay');
+            const content = document.getElementById('modal-content');
+            content.className = `bg-white rounded-2xl shadow-2xl w-full ${maxWidth} max-h-[90vh] overflow-y-auto p-6 transform transition-all fade-in`;
+            content.innerHTML = html;
+            overlay.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+        }
+
+        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-overlay') closeModal();
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function toggleAdminSidebar() {
+            document.getElementById('admin-sidebar').classList.toggle('-translate-x-full');
+        }
+
+        // -------------------------------------------------------------------
+        // 3. VIEW SWITCHING (FRONTEND <-> ADMIN CMS)
+        // -------------------------------------------------------------------
+        function switchToAdmin() {
+            document.getElementById('frontend-view').classList.add('hidden');
+            document.getElementById('admin-view').classList.remove('hidden');
+            setAdminTab(state.adminTab || 'dashboard');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchToFrontend() {
+            document.getElementById('admin-view').classList.add('hidden');
+            document.getElementById('frontend-view').classList.remove('hidden');
+            renderFrontendAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // -------------------------------------------------------------------
+        // 4. FRONTEND RENDERING
+        // -------------------------------------------------------------------
+        function renderFrontendAll() {
+            // Sync Settings
+            document.getElementById('hero-phone-display').textContent = state.settings.whatsappDisplay;
+            document.getElementById('hero-wa-btn').href = `https://wa.me/${state.settings.whatsapp}`;
+            document.getElementById('profile-desc-display').textContent = state.settings.description;
+            document.getElementById('profile-address-display').textContent = state.settings.address;
+            document.getElementById('profile-maps-link').href = state.settings.mapsUrl;
+            document.getElementById('contact-phone-display').textContent = state.settings.whatsappDisplay;
+            document.getElementById('contact-email-display').textContent = state.settings.email;
+            document.getElementById('contact-address-display').textContent = state.settings.address;
+            document.getElementById('footer-ig').href = state.settings.instagram;
+            document.getElementById('footer-fb').href = state.settings.facebook;
+
+            renderCategoryFilters();
+            renderCatalog();
+            renderArticles();
+            renderTestimonials();
+            updateCartBadge();
+            lucide.createIcons();
+        }
+
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const active = state.activeCategory === cat;
+                return `<button onclick="setCategory('${cat}')" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition ${
+                    active 
+                        ? 'bg-brand-700 text-white shadow-sm' 
+                        : 'bg-white text-slate-600 border border-slate-200 hover:border-brand-400 hover:text-brand-700'
+                }">${cat}</button>`;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            state.activeCategory = cat;
+            renderCategoryFilters();
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const search = (document.getElementById('catalog-search')?.value || '').toLowerCase();
+            const grid = document.getElementById('product-grid');
+
+            const filtered = state.products.filter(p => {
+                const matchCat = state.activeCategory === 'Semua' || p.category === state.activeCategory;
+                const matchSearch = p.name.toLowerCase().includes(search) || p.category.toLowerCase().includes(search) || p.desc.toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 bg-white rounded-2xl border border-slate-200">Tidak ada produk yang cocok dengan pencarian Anda.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col group">
+                    <div class="relative overflow-hidden h-48 bg-slate-100">
+                        <img src="${p.image}" onerror="this.src='https://placehold.co/400x300/065f46/ffffff?text=MT+Farm'" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur text-[11px] font-bold text-brand-800 shadow-sm">${p.category}</span>
+                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md ${p.stock === 'Tersedia' ? 'bg-emerald-600' : 'bg-rose-600'} text-white text-[10px] font-bold">${p.stock}</span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="font-bold text-slate-900 text-base leading-snug mb-1">${p.name}</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2 mb-3 flex-1">${p.desc}</p>
+                        <div class="text-lg font-extrabold text-brand-700 mb-3">${formatRp(p.price)}</div>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart('${p.id}')" class="flex-1 py-2 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> + Keranjang
+                            </button>
+                            <button onclick="openQuickOrder('${p.id}')" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center justify-center gap-1" title="Pesan Langsung">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderArticles() {
+            const grid = document.getElementById('articles-grid');
+            grid.innerHTML = state.articles.map(a => `
+                <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                    <img src="${a.image}" onerror="this.src='https://placehold.co/600x360/064e3b/ffffff?text=Artikel'" alt="${a.title}" class="w-full h-44 object-cover">
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-2">
+                            <span class="px-2 py-0.5 rounded bg-brand-50 text-brand-700">${a.category}</span>
+                            <span>${a.date}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug mb-2">${a.title}</h3>
+                        <p class="text-xs text-slate-600 line-clamp-3 mb-4 flex-1">${a.content}</p>
+                        <button onclick="openArticleReader('${a.id}')" class="text-xs font-bold text-brand-700 hover:text-brand-900 inline-flex items-center gap-1">
+                            Baca Selengkapnya <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openArticleReader(id) {
+            const a = state.articles.find(x => x.id === id);
+            if (!a) return;
+            openModal(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">${a.category}</span>
+                        <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+                    </div>
+                    <img src="${a.image}" class="w-full h-56 object-cover rounded-xl">
+                    <div class="text-xs text-slate-500">Diterbitkan: ${a.date}</div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${a.title}</h2>
+                    <div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${a.content}</div>
+                    <div class="pt-4 border-t border-slate-100 flex justify-end">
+                        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Tutup</button>
+                    </div>
+                </div>
+            `, 'max-w-2xl');
+        }
+
+        function renderTestimonials() {
+            const grid = document.getElementById('testimonials-grid');
+            const approved = state.testimonials.filter(t => t.approved);
+            grid.innerHTML = approved.map(t => `
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+                    <p class="text-sm text-slate-700 italic leading-relaxed mb-4">"${t.quote}"</p>
+                    <div class="flex items-center gap-3 pt-3 border-t border-slate-200/60">
+                        <div class="w-10 h-10 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center text-sm shrink-0">
+                            ${t.name.charAt(0)}
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">${t.name}</div>
+                            <div class="text-xs text-slate-500">${t.role}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // -------------------------------------------------------------------
+        // 5. CART & ORDER WORKFLOW
+        // -------------------------------------------------------------------
+        function addToCart(productId) {
+            const prod = state.products.find(p => p.id === productId);
+            if (!prod) return;
+            const existing = state.cart.find(c => c.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+            }
+            updateCartBadge();
+            showToast(`${prod.name} ditambahkan ke keranjang!`);
+        }
+
+        function updateCartBadge() {
+            const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openCartModal() {
+            if (state.cart.length === 0) {
+                openModal(`
+                    <div class="text-center py-6 space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto"><i data-lucide="shopping-cart" class="w-6 h-6"></i></div>
+                        <h3 class="font-bold text-slate-900">Keranjang Kosong</h3>
+                        <p class="text-sm text-slate-500">Silakan pilih produk atau layanan dari katalog kami.</p>
+                        <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold">Lihat Katalog</button>
+                    </div>
+                `);
+                return;
+            }
+
+            const total = state.cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            openModal(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-lg text-slate-900">Checkout Keranjang</h3>
+                        <button onclick="closeModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+                    </div>
+                    <div class="space-y-2 max-h-48 overflow-y-auto">
+                        ${state.cart.map(item => `
+                            <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl text-sm">
+                                <div>
+                                    <div class="font-bold text-slate-800">${item.name}</div>
+                                    <div class="text-xs text-slate-500">${formatRp(item.price)} x ${item.qty}</div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-brand-700">${formatRp(item.price * item.qty)}</span>
+                                    <button onclick="removeFromCart('${item.id}')" class="text-rose-500 hover:text-rose-700"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex justify-between font-extrabold text-base pt-2 border-t border-slate-100">
+                        <span>Total Estimasi</span>
+                        <span class="text-brand-700">${formatRp(total)}</span>
+                    </div>
+                    <form onsubmit="submitOrder(event, 'cart')" class="space-y-3 pt-2">
+                        <input type="text" name="customer" required placeholder="Nama Lengkap Anda *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                        <input type="tel" name="phone" required placeholder="No. WhatsApp Aktif *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Simpan & Lanjut ke WhatsApp
+                        </button>
+                    </form>
+                </div>
+            `);
+        }
+
+        function removeFromCart(id) {
+            state.cart = state.cart.filter(i => i.id !== id);
+            updateCartBadge();
+            openCartModal();
+        }
+
+        function openQuickOrder(productId) {
+            const p = state.products.find(x => x.id === productId);
+            if (!p) return;
+            openModal(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-lg text-slate-900">Pesan Cepat</h3>
+                        <button onclick="closeModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+                    </div>
+                    <div class="flex gap-3 items-center bg-slate-50 p-3 rounded-xl">
+                        <img src="${p.image}" class="w-16 h-16 rounded-lg object-cover">
+                        <div>
+                            <div class="font-bold text-slate-900 text-sm">${p.name}</div>
+                            <div class="text-brand-700 font-extrabold text-sm">${formatRp(p.price)}</div>
+                        </div>
+                    </div>
+                    <form onsubmit="submitOrder(event, 'quick', '${p.id}')" class="space-y-3">
+                        <input type="text" name="customer" required placeholder="Nama Lengkap *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                        <input type="tel" name="phone" required placeholder="No. WhatsApp *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                        <input type="number" name="qty" min="1" value="1" required placeholder="Jumlah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Catat Pesanan & Buka WhatsApp
+                        </button>
+                    </form>
+                </div>
+            `);
+        }
+
+        function submitOrder(e, mode, productId = null) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const customer = fd.get('customer');
+            const phone = fd.get('phone');
+            const orderId = `ORD-${Date.now().toString().slice(-6)}`;
+            let itemsSummary = '';
+            let total = 0;
+
+            if (mode === 'cart') {
+                itemsSummary = state.cart.map(i => `${i.name} (${i.qty}x)`).join(', ');
+                total = state.cart.reduce((s, i) => s + (i.price * i.qty), 0);
+                state.cart = [];
+                updateCartBadge();
+            } else {
+                const p = state.products.find(x => x.id === productId);
+                const qty = parseInt(fd.get('qty') || 1, 10);
+                itemsSummary = `${p.name} (${qty}x)`;
+                total = p.price * qty;
+            }
+
+            state.orders.unshift({
+                id: orderId,
+                customer,
+                phone,
+                items: itemsSummary,
+                total,
+                status: 'Pending',
+                date: new Date().toISOString().split('T')[0]
+            });
+
+            closeModal();
+            showToast(`Pesanan ${orderId} berhasil dicatat! Mengarahkan ke WhatsApp...`);
+
+            const waMsg = encodeURIComponent(`Halo Admin MT Farm,\nSaya ingin mengonfirmasi pesanan:\nKode Pesanan: *${orderId}*\nNama: ${customer}\nNo. WA: ${phone}\nItem: ${itemsSummary}\nTotal Estimasi: *${formatRp(total)}*`);
+            setTimeout(() => {
+                window.open(`https://wa.me/${state.settings.whatsapp}?text=${waMsg}`, '_blank');
+            }, 600);
+        }
+
+        // -------------------------------------------------------------------
+        // 6. CONTACT & PARTNERSHIP FORMS
+        // -------------------------------------------------------------------
+        function switchContactTab(tab) {
+            const cBtn = document.getElementById('tab-btn-contact');
+            const pBtn = document.getElementById('tab-btn-partnership');
+            const cForm = document.getElementById('form-contact');
+            const pForm = document.getElementById('form-partnership');
+
+            if (tab === 'contact') {
+                cBtn.className = "flex-1 py-2.5 px-4 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-sm transition";
+                pBtn.className = "flex-1 py-2.5 px-4 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-700 transition";
+                cForm.classList.remove('hidden');
+                pForm.classList.add('hidden');
+            } else {
+                pBtn.className = "flex-1 py-2.5 px-4 rounded-lg text-sm font-bold bg-white text-earth-700 shadow-sm transition";
+                cBtn.className = "flex-1 py-2.5 px-4 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-700 transition";
+                pForm.classList.remove('hidden');
+                cForm.classList.add('hidden');
+            }
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            state.inbox.unshift({
+                id: `MSG-${Date.now().toString().slice(-4)}`,
+                name: fd.get('name'),
+                phone: fd.get('phone'),
+                email: fd.get('email') || '-',
+                message: fd.get('message'),
+                read: false,
+                date: new Date().toISOString().split('T')[0]
+            });
+            e.target.reset();
+            showToast('Pesan Anda telah tersimpan dan akan segera ditindaklanjuti tim Admin!');
+        }
+
+        function handlePartnershipSubmit(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            state.partnerships.unshift({
+                id: `PTR-${Date.now().toString().slice(-4)}`,
+                name: fd.get('name'),
+                phone: fd.get('phone'),
+                location: fd.get('location'),
+                livestock: fd.get('livestock'),
+                notes: fd.get('notes'),
+                status: 'Menunggu Verifikasi',
+                date: new Date().toISOString().split('T')[0]
+            });
+            e.target.reset();
+            showToast('Pengajuan kemitraan berhasil dikirim! Tim MT Farm akan menghubungi Anda.');
+        }
+
+        // -------------------------------------------------------------------
+        // 7. ADMIN PANEL (CMS) RENDERING & CRUD
+        // -------------------------------------------------------------------
+        function updateAdminBadges() {
+            const pendingOrders = state.orders.filter(o => o.status === 'Pending').length;
+            const pendingPartners = state.partnerships.filter(p => p.status === 'Menunggu Verifikasi').length;
+            const unreadInbox = state.inbox.filter(m => !m.read).length;
+
+            const setB = (id, count) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (count > 0) {
+                    el.textContent = count;
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            };
+            setB('nav-badge-orders', pendingOrders);
+            setB('nav-badge-partners', pendingPartners);
+            setB('nav-badge-inbox', unreadInbox);
+        }
+
+        function setAdminTab(tab) {
+            state.adminTab = tab;
+            // Highlight active sidebar button
+            document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = "admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold bg-brand-800 text-white shadow-sm transition";
+                } else {
+                    btn.className = "admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-brand-100/80 hover:bg-brand-800/50 hover:text-white transition";
+                }
+            });
+
+            // Close mobile sidebar if open
+            document.getElementById('admin-sidebar').classList.add('-translate-x-full');
+
+            const titles = {
+                dashboard: 'Dashboard Ringkasan',
+                products: 'Manajemen Produk & Kategori',
+                orders: 'Manajemen Pesanan (Order Tracking)',
+                partnerships: 'Pengajuan Kemitraan Peternak',
+                articles: 'CMS Artikel & Edukasi',
+                testimonials: 'Moderasi Testimoni',
+                inbox: 'Kotak Masuk (Pesan Kontak)',
+                settings: 'Pengaturan Profil Perusahaan'
+            };
+            document.getElementById('admin-page-title').textContent = titles[tab] || 'Admin CMS';
+
+            updateAdminBadges();
+            const main = document.getElementById('admin-main-content');
+            main.innerHTML = '';
+
+            if (tab === 'dashboard') renderAdminDashboard(main);
+            else if (tab === 'products') renderAdminProducts(main);
+            else if (tab === 'orders') renderAdminOrders(main);
+            else if (tab === 'partnerships') renderAdminPartnerships(main);
+            else if (tab === 'articles') renderAdminArticles(main);
+            else if (tab === 'testimonials') renderAdminTestimonials(main);
+            else if (tab === 'inbox') renderAdminInbox(main);
+            else if (tab === 'settings') renderAdminSettings(main);
+
+            lucide.createIcons();
+        }
+
+        function renderAdminDashboard(container) {
+            const pendingOrders = state.orders.filter(o => o.status === 'Pending').length;
+            const unreadMsgs = state.inbox.filter(m => !m.read).length;
+            const newPartners = state.partnerships.filter(p => p.status === 'Menunggu Verifikasi').length;
+
+            container.innerHTML = `
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Total Pesanan</div>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1">${state.orders.length}</div>
+                        <div class="text-xs text-earth-600 font-semibold mt-1">${pendingOrders} Pending perlu diproses</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Pesan Belum Dibaca</div>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1">${unreadMsgs}</div>
+                        <div class="text-xs text-slate-500 mt-1">Dari ${state.inbox.length} total pesan masuk</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Kemitraan Baru</div>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1">${newPartners}</div>
+                        <div class="text-xs text-emerald-600 font-semibold mt-1">Menunggu verifikasi admin</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Artikel Terbit</div>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1">${state.articles.length}</div>
+                        <div class="text-xs text-brand-700 font-semibold mt-1">${state.products.length} Produk aktif di katalog</div>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-slate-900">Pesanan Terbaru</h3>
+                            <button onclick="setAdminTab('orders')" class="text-xs font-bold text-brand-700 hover:underline">Lihat Semua</button>
+                        </div>
+                        <div class="space-y-3">
+                            ${state.orders.slice(0, 4).map(o => `
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 text-sm">
+                                    <div>
+                                        <div class="font-bold text-slate-900">${o.customer} <span class="text-xs font-normal text-slate-500">(${o.id})</span></div>
+                                        <div class="text-xs text-slate-500">${o.items}</div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                                        o.status === 'Selesai' ? 'bg-emerald-100 text-emerald-800' :
+                                        o.status === 'Pending' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'
+                                    }">${o.status}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-slate-900">Kotak Masuk Terbaru</h3>
+                            <button onclick="setAdminTab('inbox')" class="text-xs font-bold text-brand-700 hover:underline">Buka Inbox</button>
+                        </div>
+                        <div class="space-y-3">
+                            ${state.inbox.slice(0, 4).map(m => `
+                                <div class="p-3 rounded-xl ${m.read ? 'bg-slate-50' : 'bg-brand-50 border border-brand-200'} text-sm">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="font-bold text-slate-900">${m.name}</span>
+                                        <span class="text-[11px] text-slate-500">${m.date}</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 line-clamp-1">${m.message}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdminProducts(container) {
+            container.innerHTML = `
+                <div class="flex justify-between items-center mb-6">
+                    <p class="text-sm text-slate-600">Kelola daftar produk dan layanan yang tampil di halaman depan.</p>
+                    <button onclick="openProductFormModal()" class="px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold flex items-center gap-2 shadow-sm">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Tambah Produk
+                    </button>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                            <tr>
+                                <th class="px-4 py-3">Produk</th>
+                                <th class="px-4 py-3">Kategori</th>
+                                <th class="px-4 py-3">Harga</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            ${state.products.map(p => `
+                                <tr class="hover:bg-slate-50">
+                                    <td class="px-4 py-3 font-bold text-slate-900 flex items-center gap-3">
+                                        <img src="${p.image}" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                                        <span>${p.name}</span>
+                                    </td>
+                                    <td class="px-4 py-3 text-xs text-slate-600">${p.category}</td>
+                                    <td class="px-4 py-3 font-semibold text-brand-700">${formatRp(p.price)}</td>
+                                    <td class="px-4 py-3">
+                                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${p.stock === 'Tersedia' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${p.stock}</span>
+                                    </td>
+                                    <td class="px-4 py-3 text-right space-x-2">
+                                        <button onclick="openProductFormModal('${p.id}')" class="text-xs font-semibold text-blue-600 hover:underline">Edit</button>
+                                        <button onclick="deleteProduct('${p.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function openProductFormModal(id = null) {
+            const p = id ? state.products.find(x => x.id === id) : { name: '', category: 'Makanan Kemasan', price: 0, stock: 'Tersedia', image: 'https://placehold.co/400x300/065f46/ffffff?text=Produk+MT', desc: '' };
+            openModal(`
+                <form onsubmit="saveProduct(event, '${id || ''}')" class="space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                        <h3 class="font-bold text-lg">${id ? 'Edit Produk' : 'Tambah Produk Baru'}</h3>
+                        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Nama Produk / Jasa *</label>
+                        <input name="name" value="${p.name}" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Kategori</label>
+                            <select name="category" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                                ${CATEGORIES.filter(c => c !== 'Semua').map(c => `<option value="${c}" ${p.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Harga (Rp) *</label>
+                            <input type="number" name="price" value="${p.price}" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Ketersediaan</label>
+                            <select name="stock" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="Tersedia" ${p.stock === 'Tersedia' ? 'selected' : ''}>Tersedia</option>
+                                <option value="Habis" ${p.stock === 'Habis' ? 'selected' : ''}>Habis</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">URL Gambar</label>
+                            <input name="image" value="${p.image}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Deskripsi Singkat</label>
+                        <textarea name="desc" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">${p.desc}</textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm">Simpan Produk</button>
+                </form>
+            `);
+        }
+
+        function saveProduct(e, id) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const data = {
+                id: id || `PRD-${Date.now().toString().slice(-4)}`,
+                name: fd.get('name'),
+                category: fd.get('category'),
+                price: parseInt(fd.get('price'), 10),
+                stock: fd.get('stock'),
+                image: fd.get('image') || 'https://placehold.co/400x300/065f46/ffffff?text=MT+Farm',
+                desc: fd.get('desc')
+            };
+            if (id) {
+                const idx = state.products.findIndex(x => x.id === id);
+                state.products[idx] = data;
+                showToast('Produk berhasil diperbarui!');
+            } else {
+                state.products.unshift(data);
+                showToast('Produk baru berhasil ditambahkan!');
+            }
+            closeModal();
+            setAdminTab('products');
+        }
+
+        function deleteProduct(id) {
+            state.products = state.products.filter(x => x.id !== id);
+            showToast('Produk dihapus.');
+            setAdminTab('products');
+        }
+
+        function renderAdminOrders(container) {
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                            <tr>
+                                <th class="px-4 py-3">Kode</th>
+                                <th class="px-4 py-3">Pelanggan</th>
+                                <th class="px-4 py-3">Item Pesanan</th>
+                                <th class="px-4 py-3">Total</th>
+                                <th class="px-4 py-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            ${state.orders.map(o => `
+                                <tr>
+                                    <td class="px-4 py-3 font-mono text-xs font-bold">${o.id}<div class="text-[10px] text-slate-400 font-sans">${o.date}</div></td>
+                                    <td class="px-4 py-3"><div class="font-bold text-slate-900">${o.customer}</div><div class="text-xs text-slate-500">${o.phone}</div></td>
+                                    <td class="px-4 py-3 text-xs text-slate-700">${o.items}</td>
+                                    <td class="px-4 py-3 font-bold text-brand-700">${formatRp(o.total)}</td>
+                                    <td class="px-4 py-3">
+                                        <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-xs font-bold rounded-lg px-2 py-1 border border-slate-200 bg-white">
+                                            ${['Pending', 'Diproses', 'Selesai', 'Batal'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                                        </select>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function updateOrderStatus(id, status) {
+            const o = state.orders.find(x => x.id === id);
+            if (o) o.status = status;
+            updateAdminBadges();
+            showToast(`Status pesanan ${id} diubah ke ${status}.`);
+        }
+
+        function renderAdminPartnerships(container) {
+            container.innerHTML = `
+                <div class="space-y-4">
+                    ${state.partnerships.map(p => `
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="font-bold text-slate-900">${p.name}</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.status === 'Disetujui' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${p.status}</span>
+                                </div>
+                                <div class="text-xs text-slate-500">${p.location} • ${p.livestock} • WA: ${p.phone}</div>
+                                <p class="text-sm text-slate-700 mt-2">${p.notes}</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="updatePartnerStatus('${p.id}', 'Disetujui')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Setujui</button>
+                                <a href="https://wa.me/${p.phone.replace(/^0/, '62')}" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Hubungi WA</a>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function updatePartnerStatus(id, status) {
+            const p = state.partnerships.find(x => x.id === id);
+            if (p) p.status = status;
+            showToast(`Kemitraan ${id} ditandai ${status}.`);
+            setAdminTab('partnerships');
+        }
+
+        function renderAdminArticles(container) {
+            container.innerHTML = `
+                <div class="flex justify-between items-center mb-6">
+                    <p class="text-sm text-slate-600">Tulis dan kelola artikel edukasi peternakan.</p>
+                    <button onclick="openArticleFormModal()" class="px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Tulis Artikel
+                    </button>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    ${state.articles.map(a => `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex gap-4">
+                            <img src="${a.image}" class="w-24 h-24 rounded-xl object-cover shrink-0">
+                            <div class="flex-1">
+                                <div class="text-[11px] font-bold text-brand-700">${a.category} • ${a.date}</div>
+                                <h4 class="font-bold text-slate-900 text-sm mt-0.5 mb-2">${a.title}</h4>
+                                <button onclick="deleteArticle('${a.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Hapus Artikel</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function openArticleFormModal() {
+            openModal(`
+                <form onsubmit="saveArticle(event)" class="space-y-4">
+                    <h3 class="font-bold text-lg">Tulis Artikel Edukasi Baru</h3>
+                    <input name="title" required placeholder="Judul Artikel *" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                    <input name="category" required placeholder="Kategori (Cth: Tips Ternak)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                    <textarea name="content" required rows="5" placeholder="Isi lengkap artikel..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-700 text-white font-bold text-sm">Terbitkan Artikel</button>
+                </form>
+            `);
+        }
+
+        function saveArticle(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            state.articles.unshift({
+                id: `ART-${Date.now().toString().slice(-4)}`,
+                title: fd.get('title'),
+                category: fd.get('category'),
+                date: new Date().toISOString().split('T')[0],
+                image: 'https://placehold.co/600x360/065f46/ffffff?text=Artikel+MT+Farm',
+                content: fd.get('content')
+            });
+            closeModal();
+            showToast('Artikel berhasil diterbitkan!');
+            setAdminTab('articles');
+        }
+
+        function deleteArticle(id) {
+            state.articles = state.articles.filter(x => x.id !== id);
+            showToast('Artikel dihapus.');
+            setAdminTab('articles');
+        }
+
+        function renderAdminTestimonials(container) {
+            container.innerHTML = `
+                <div class="space-y-3">
+                    ${state.testimonials.map(t => `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-4">
+                            <div>
+                                <div class="font-bold text-slate-900 text-sm">${t.name} <span class="text-xs font-normal text-slate-500">(${t.role})</span></div>
+                                <p class="text-xs text-slate-600 italic mt-1">"${t.quote}"</p>
+                            </div>
+                            <button onclick="toggleTestimonial('${t.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${t.approved ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                                ${t.approved ? 'Tampil di Beranda' : 'Disembunyikan'}
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function toggleTestimonial(id) {
+            const t = state.testimonials.find(x => x.id === id);
+            if (t) t.approved = !t.approved;
+            setAdminTab('testimonials');
+        }
+
+        function renderAdminInbox(container) {
+            container.innerHTML = `
+                <div class="space-y-3">
+                    ${state.inbox.map(m => `
+                        <div class="bg-white p-5 rounded-2xl border ${m.read ? 'border-slate-200' : 'border-brand-300 ring-1 ring-brand-100'} shadow-sm">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <span class="font-bold text-slate-900">${m.name}</span>
+                                    <span class="text-xs text-slate-500 ml-2">${m.phone} • ${m.email}</span>
+                                </div>
+                                <span class="text-xs text-slate-400">${m.date}</span>
+                            </div>
+                            <p class="text-sm text-slate-700 mb-3">${m.message}</p>
+                            <div class="flex gap-2">
+                                ${!m.read ? `<button onclick="markInboxRead('${m.id}')" class="px-3 py-1.5 rounded-lg bg-brand-700 text-white text-xs font-bold">Tandai Dibaca</button>` : ''}
+                                <a href="https://wa.me/${m.phone.replace(/^0/, '62')}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Balas via WA</a>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function markInboxRead(id) {
+            const m = state.inbox.find(x => x.id === id);
+            if (m) m.read = true;
+            setAdminTab('inbox');
+        }
+
+        function renderAdminSettings(container) {
+            const s = state.settings;
+            container.innerHTML = `
+                <form onsubmit="saveSettings(event)" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-2xl space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Admin (Format Internasional, cth: 6285773333210)</label>
+                        <input name="whatsapp" value="${s.whatsapp}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tampilan Nomor Telepon</label>
+                        <input name="whatsappDisplay" value="${s.whatsappDisplay}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email Resmi</label>
+                        <input name="email" value="${s.email}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Perusahaan & Kandang</label>
+                        <input name="address" value="${s.address}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Profil Perusahaan</label>
+                        <textarea name="description" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">${s.description}</textarea>
+                    </div>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm">Simpan Pengaturan</button>
+                </form>
+            `;
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            state.settings.whatsapp = fd.get('whatsapp');
+            state.settings.whatsappDisplay = fd.get('whatsappDisplay');
+            state.settings.email = fd.get('email');
+            state.settings.address = fd.get('address');
+            state.settings.description = fd.get('description');
+            showToast('Pengaturan profil perusahaan berhasil diperbarui & tersinkronisasi!');
+        }
+
+        // Initial Boot
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFrontendAll();
+        });
+    </script>
 </body>
 </html>
